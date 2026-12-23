@@ -1,5 +1,7 @@
 # Datos abiertos de AyudasPilot: subvenciones públicas en España
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25557911.svg)](https://doi.org/10.5281/zenodo.25557911)
+
 Series **agregadas** de convocatorias y concesiones de subvenciones y ayudas públicas en España, elaboradas por [AyudasPilot](https://ayudaspilot.com) a partir de la **Base de Datos Nacional de Subvenciones (BDNS)**. Están pensadas para periodistas, investigadores y reutilizadores que necesiten cifras mensuales y anuales listas para usar, sin tener que descargar millones de registros.
 
 - Se actualiza automáticamente el día 2 de cada mes. La fecha de corte de cada versión está en `datapackage.json` (campo `version`) y en `data/_meta/`. Las series mensuales terminan en el último mes completo.
@@ -13,7 +15,7 @@ Series **agregadas** de convocatorias y concesiones de subvenciones y ayudas pú
 
 Si es posible, enlaza a https://ayudaspilot.com/observatorio e indica la fecha de corte del conjunto (campo `version` de `datapackage.json`).
 
-Cada corte mensual se publica como una *release* de GitHub (`vAAAA.MM.DD`) y se archiva en [Zenodo](https://zenodo.org) con DOI propio, para que una cifra citada se pueda comprobar siempre contra la versión exacta. Los metadatos de cita están en [`CITATION.cff`](CITATION.cff).
+**DOI (todas las versiones):** [10.5281/zenodo.25557911](https://doi.org/10.5281/zenodo.25557911). Cada corte mensual se publica como una *release* de GitHub (`vAAAA.MM.DD`) y se archiva en Zenodo con su propio DOI, para que una cifra citada se pueda comprobar siempre contra la versión exacta (el corte del 02-12-2026 es [10.5281/zenodo.25557912](https://doi.org/10.5281/zenodo.25557912)). Los metadatos de cita están en [`CITATION.cff`](CITATION.cff).
 
 ## Ficheros y cobertura medida
 

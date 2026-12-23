@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "Si usas estos datos, cita la fuente: AyudasPilot (ayudaspilot.com), a partir de la Base de Datos Nacional de Subvenciones (BDNS)."
 type: dataset
+doi: "10.5281/zenodo.25557911"
 title: "Datos abiertos de AyudasPilot: subvenciones y ayudas públicas en España (agregados de la BDNS)"
 abstract: "Series mensuales y anuales agregadas de convocatorias y concesiones de subvenciones publicadas en la Base de Datos Nacional de Subvenciones (BDNS), elaboradas por AyudasPilot. Solo agregados, sin datos de personas físicas. Se actualizan el día 2 de cada mes."
 authors:
