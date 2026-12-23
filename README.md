@@ -13,6 +13,8 @@ Series **agregadas** de convocatorias y concesiones de subvenciones y ayudas pú
 
 Si es posible, enlaza a https://ayudaspilot.com/observatorio e indica la fecha de corte del conjunto (campo `version` de `datapackage.json`).
 
+Cada corte mensual se publica como una *release* de GitHub (`vAAAA.MM.DD`) y se archiva en [Zenodo](https://zenodo.org) con DOI propio, para que una cifra citada se pueda comprobar siempre contra la versión exacta. Los metadatos de cita están en [`CITATION.cff`](CITATION.cff).
+
 ## Ficheros y cobertura medida
 
 | Fichero | Contenido | Cobertura medida | Filas | Tamaño |
@@ -23,6 +25,10 @@ Si es posible, enlaza a https://ayudaspilot.com/observatorio e indica la fecha d
 | [`data/concesiones_por_mes.csv`](data/concesiones_por_mes.csv) | Concesiones por mes e instrumento | abr-2025 a oct-2026 | 89 | 5,7 KB |
 | [`data/top_organos_concedentes_anual.csv`](data/top_organos_concedentes_anual.csv) | Top 50 órganos concedentes por año | 2025 (18-03 a 31-12) y 2026 (01-01 a 31-10) | 100 | 8,2 KB |
 | [`data/top_beneficiarios_personas_juridicas_anual.csv`](data/top_beneficiarios_personas_juridicas_anual.csv) | Top 100 beneficiarios **personas jurídicas** por año | 2025 (18-03 a 31-12) y 2026 (01-01 a 31-10) | 200 | 13,5 KB |
+
+| [`estudios/convocatorias-mrr-bdns-mensual-2021-2026.csv`](estudios/convocatorias-mrr-bdns-mensual-2021-2026.csv) | Estudio: convocatorias totales y del MRR (Next Generation) por mes, tipo y presupuesto, consultadas en la API de la BDNS el 23-12-2026. Se publica una vez, no se regenera. Análisis: [ayudaspilot.com/analisis/…](https://ayudaspilot.com/analisis/convocatorias-next-generation-mrr-caen-90-por-ciento-2026) | ene-2021 a dic-2026 | 72 | 4,6 KB |
+
+La tabla describe la primera versión (corte 20-11-2026). Cada corte mensual añade el último mes cerrado: la cobertura exacta de cada versión está en `data/_meta/`.
 
 Volumen subyacente agregado: **195.292 convocatorias** (2024-2026) y **16,68 millones de concesiones** (18-03-2025 a 31-10-2026) por importe de **70.560 millones de euros**.
 
@@ -65,6 +71,7 @@ Una persona jurídica puede llevar el nombre de una persona física (por ejemplo
 8. **Órganos homónimos.** En cada concesión, la BDNS solo da el último nivel del órgano concedente. Nombres genéricos como «Dirección General de Política Agraria Comunitaria» o «Consejería de Educación» agrupan órganos de **distintas administraciones**. La columna `n_administraciones` lo señala (>1 = homónimos fusionados): afecta a 7 de las 100 filas del ranking de órganos.
 9. **MRR / Next Generation.** `n_mrr` refleja la marca `mrr` que publica la BDNS en cada convocatoria. AyudasPilot no la verifica de forma independiente. Su caída en 2026 es coherente con el fin del Mecanismo de Recuperación y Resiliencia (agosto de 2026), pero no hemos comprobado que la marca esté igual de completa en todo el histórico.
 10. **Ámbito «Otros».** Agrupa universidades, organismos y entidades que la BDNS no clasifica como estatales, autonómicos ni locales.
+11. **Hueco de ingesta en jul-nov 2026 (corregido).** Hasta el 23-12-2026, la ingesta de AyudasPilot perdía las convocatorias que la BDNS publica con más de 2 días de retraso respecto a su fecha de recepción. En el corte del 02-12-2026 faltan entre el 1,3 % y el 2,5 % de las convocatorias de cada mes de julio a noviembre de 2026 (y menos del 0,7 % en meses anteriores). Se recuperaron 795 el 23-12-2026: el corte de enero de 2027 ya las incluye.
 
 ## Diccionario de campos
 

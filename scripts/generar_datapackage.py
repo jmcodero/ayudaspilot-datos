@@ -2,6 +2,11 @@
 import json, os, hashlib, csv
 
 R = os.path.join(os.path.dirname(__file__), "..")
+# Versión = fecha de corte de la extracción (antes se leía de data/_meta/VERSION, que el
+# cron mensual nunca actualizaba: la versión se quedó en 2026.11.20 con datos del 2-dic).
+CORTE = json.load(open(os.path.join(R, "data/_meta/meta_convocatorias.json"), encoding="utf-8"))["extraido"]
+VERSION = CORTE.replace("-", ".")
+open(os.path.join(R, "data/_meta/VERSION"), "w").write(VERSION + "\n")
 S = lambda n, t, d, **k: {"name": n, "type": t, "description": d, **k}
 MES = S("mes", "yearmonth", "Mes natural (AAAA-MM) de la fecha de referencia del registro.")
 N = lambda n, d: S(n, "integer", d, constraints={"minimum": 0})
@@ -62,8 +67,8 @@ pkg = {
  "profile": "tabular-data-package", "name": "ayudaspilot-datos-subvenciones",
  "title": "Datos abiertos de AyudasPilot: subvenciones y ayudas públicas en España (agregados de la BDNS)",
  "description": "Series agregadas de convocatorias y concesiones de subvenciones publicadas en la Base de Datos Nacional de Subvenciones (BDNS), elaboradas por AyudasPilot. Solo agregados; sin datos de personas físicas.",
- "homepage": "https://ayudaspilot.com/observatorio", "version": open(os.path.join(R, "data/_meta/VERSION")).read().strip(),
- "created": "2026-11-20T00:00:00Z", "language": "es",
+ "homepage": "https://ayudaspilot.com/observatorio", "version": VERSION,
+ "created": f"{CORTE}T00:00:00Z", "language": "es",
  "keywords": ["subvenciones", "ayudas públicas", "BDNS", "España", "datos abiertos", "Next Generation", "transparencia"],
  "licenses": [{"name": "CC-BY-4.0", "path": "https://creativecommons.org/licenses/by/4.0/", "title": "Creative Commons Attribution 4.0"}],
  "sources": [{"title": "Base de Datos Nacional de Subvenciones (BDNS) - Sistema Nacional de Publicidad de Subvenciones y Ayudas Públicas, IGAE",

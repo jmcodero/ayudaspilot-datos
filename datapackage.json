@@ -4,8 +4,8 @@
   "title": "Datos abiertos de AyudasPilot: subvenciones y ayudas públicas en España (agregados de la BDNS)",
   "description": "Series agregadas de convocatorias y concesiones de subvenciones publicadas en la Base de Datos Nacional de Subvenciones (BDNS), elaboradas por AyudasPilot. Solo agregados; sin datos de personas físicas.",
   "homepage": "https://ayudaspilot.com/observatorio",
-  "version": "2026.11.20",
-  "created": "2026-11-20T00:00:00Z",
+  "version": "2026.12.02",
+  "created": "2026-12-02T00:00:00Z",
   "language": "es",
   "keywords": [
     "subvenciones",

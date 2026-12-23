@@ -1,0 +1,31 @@
+name: Release mensual (DOI en Zenodo)
+
+# Cada vez que cambian los datos (cron del servidor, día 2 de cada mes) se publica una
+# release con la fecha de corte. Con el repositorio activado en Zenodo, cada release
+# recibe su DOI y el DOI «concepto» apunta siempre a la última versión.
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "datapackage.json", "estudios/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear la release de la fecha de corte (si no existe)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(tr -d '[:space:]' < data/_meta/VERSION)
+          TAG="v$V"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "La release $TAG ya existe"; exit 0
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" \
+            --title "Datos con corte ${V//./-}" \
+            --notes "Actualización de las series agregadas de convocatorias y concesiones de la BDNS (corte ${V//./-}). Metodología y limitaciones en el README. Licencia CC BY 4.0. Fuente: AyudasPilot (ayudaspilot.com), a partir de la Base de Datos Nacional de Subvenciones (BDNS)."

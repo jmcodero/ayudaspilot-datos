@@ -1,0 +1,15 @@
+{
+  "title": "Datos abiertos de AyudasPilot: subvenciones y ayudas públicas en España (agregados de la BDNS)",
+  "description": "<p>Series mensuales y anuales <strong>agregadas</strong> de convocatorias y concesiones de subvenciones y ayudas públicas en España, elaboradas por <a href=\"https://ayudaspilot.com\">AyudasPilot</a> a partir de la Base de Datos Nacional de Subvenciones (BDNS, IGAE). Incluye convocatorias por mes, ámbito, comunidad autónoma y procedimiento; concesiones por mes e instrumento; rankings anuales de órganos concedentes y de beneficiarios personas jurídicas; y la serie mensual 2021-2026 de convocatorias del Mecanismo de Recuperación y Resiliencia (Next Generation). Solo agregados: no contiene datos de personas físicas.</p><p>Se publica una versión cada mes (corte el día 2). Metodología, limitaciones y diccionario de campos en el README del repositorio.</p>",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "spa",
+  "creators": [{"name": "AyudasPilot"}],
+  "keywords": ["subvenciones", "ayudas públicas", "BDNS", "España", "datos abiertos", "Next Generation", "MRR", "fondos europeos", "transparencia", "public grants", "Spain"],
+  "related_identifiers": [
+    {"identifier": "https://ayudaspilot.com/observatorio", "relation": "isDocumentedBy", "resource_type": "other"},
+    {"identifier": "https://ayudaspilot.com/metodologia", "relation": "isDocumentedBy", "resource_type": "other"},
+    {"identifier": "https://www.infosubvenciones.es/bdnstrans/GE/es/inicio", "relation": "isDerivedFrom", "resource_type": "dataset"}
+  ]
+}
